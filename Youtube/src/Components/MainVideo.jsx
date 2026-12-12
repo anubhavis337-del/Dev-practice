@@ -1,23 +1,26 @@
 
 import React from "react";
 
-const MainVideo = () => {
+const MainVideo = ({mainVideo }) =>  {
+  console.log(mainVideo)
+  const id=mainVideo?.id?.videoId;
   return (
     <div className="bg-white rounded-xl shadow-md p-4">
 
       <div className="w-full aspect-video rounded-xl overflow-hidden">
-        {/* <iframe
+        <iframe
           className="w-full h-full"
-          src="https://www.youtube.com/embed/ysz5S6PUM-U"
+          src={`https://www.youtube.com/embed/${id}`}
           title="Main Video"
           allowFullScreen
-        ></iframe> */}
+        ></iframe>
+        </div>
 
-        <div>
+        {/* <div>
           <img
           src="https://images.pexels.com/photos/14774085/pexels-photo-14774085.jpeg"></img>
         </div>
-      </div>
+      </div> */}
 
       <h1 className="text-2xl font-bold mt-5 text-gray-900">
         Amazing Video Experience
