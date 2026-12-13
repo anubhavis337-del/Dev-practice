@@ -1,35 +1,33 @@
-
 import { useState, useEffect } from "react";
-
 
 import Home from "./Components/Home";
 import MainVideo from "./Components/MainVideo";
 import SearchBar from "./Components/SearchBar";
 import List from "./Components/List";
 import Sidebar from "./Components/Sidebar";
-import {youtube} from "./api/youtube";
+import { youtube } from "./api/youtube";
 
 function App() {
   const [mainVideo, setMainVideo] = useState(null);
   const [list, setList] = useState([]);
 
- async function fetchData(query) {
-     const response = await youtube.get("search", {
-       params: {
-         part: "snippet",
-         maxResults: 5,
-         key: "AIzaSyB2-l1cfwkpITGtI-13UuGGktrNtD9P-Cs",
-         q: query,
-       },
-     });
+  async function fetchData(query) {
+    const response = await youtube.get("search", {
+      params: {
+        part: "snippet",
+        maxResults: 5,
+        key: "AIzaSyB2-l1cfwkpITGtI-13UuGGktrNtD9P-Cs",
+        q: query,
+      },
+    });
     //  console.log(response);
     console.log(response.data.items[0]);
-    // setMainVideo(response.data.items[0]);
-    // setList(response.data.items)
-   }
-   useEffect(() => {
-     fetchData("tu mil jaye");
-   }, []);
+    setMainVideo(response.data.items[0]);
+    setList(response.data.items);
+  }
+  useEffect(() => {
+    fetchData("tu mil jaye");
+  }, []);
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -50,7 +48,7 @@ function App() {
 
             {/* Video List */}
             <div>
-              <List videos ={list} />
+              <List videos={list} />
             </div>
           </div>
         </div>

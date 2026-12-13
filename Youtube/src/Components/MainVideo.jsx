@@ -23,7 +23,7 @@ const MainVideo = ({mainVideo }) =>  {
       </div> */}
 
       <h1 className="text-2xl font-bold mt-5 text-gray-900">
-        Amazing Video Experience
+       {mainVideo?.snippet?.title}
       </h1>
 
       <div className="flex justify-between items-center mt-4">
