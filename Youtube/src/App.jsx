@@ -10,6 +10,7 @@ import { youtube } from "./api/youtube";
 function App() {
   const [mainVideo, setMainVideo] = useState(null);
   const [list, setList] = useState([]);
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
   async function fetchData(query) {
     const response = await youtube.get("search", {
@@ -20,14 +21,20 @@ function App() {
         q: query,
       },
     });
+
     //  console.log(response);
-    console.log(response.data.items[0]);
+    // console.log(response.data.items[0]);
     setMainVideo(response.data.items[0]);
     setList(response.data.items);
   }
   useEffect(() => {
-    fetchData("tu mil jaye");
+    fetchData("tere bina");
   }, []);
+
+  function playVideo(Video) {
+    setSelectedVideo(mainVideo);
+    setMainVideo(mainVideo);
+  }
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -47,7 +54,13 @@ function App() {
             </div>
 
             {/* Video List */}
-            <div>
+            <div
+              onClick={() => {
+                playVideo(selectedVideo);
+                console.log("List clicked");
+                console.log(playVideo);
+              }}
+            >
               <List videos={list} />
             </div>
           </div>

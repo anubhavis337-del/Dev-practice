@@ -21,7 +21,7 @@ const Searchbar = ({ fetchData }) => {
   // }, []);
   return (
     <form className="flex items-center justify-between bg-white shadow-md px-8 py-4" 
-    onSubmit={(e) =>{
+    onSubmit={(e) =>{ 
       e.preventDefault()
       fetchData(search)
     }}>
@@ -36,7 +36,7 @@ const Searchbar = ({ fetchData }) => {
           className="w-full border border-gray-300 px-5 py-2 rounded-l-full outline-none focus:border-blue-400"
         />
 
-        <button className="bg-gray-100 px-6 border border-gray-300 rounded-r-full hover:bg-gray-200">
+        <button cla ssName="bg-gray-100 px-6 border border-gray-300 rounded-r-full hover:bg-gray-200">
           🔍
         </button>
       </div>

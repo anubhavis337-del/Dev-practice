@@ -1,10 +1,9 @@
 import React from "react";
 
-const VideoList = ({videos}) => {
+const VideoList = ({videos,}) => {
   // const videos = Array(5).fill();
-  console.log(videos)
-  
-
+  // console.log(videos)
+  // console.log(playVideo)
   return (
     <div className="bg-white rounded-xl shadow-md p-4">
       <h2 className="text-xl font-bold mb-5">Recommended Videos</h2>
