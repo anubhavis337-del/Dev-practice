@@ -28,12 +28,11 @@ function App() {
     setList(response.data.items);
   }
   useEffect(() => {
-    fetchData("tere bina");
+    fetchData("brown rang");
   }, []);
 
-  function playVideo(Video) {
-    setSelectedVideo(mainVideo);
-    setMainVideo(mainVideo);
+  function playVideo(video) {
+    setSelectedVideo(video);
   }
 
   return (
@@ -50,24 +49,18 @@ function App() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Main Video */}
             <div className="lg:col-span-2">
-              <MainVideo mainVideo={mainVideo} />
+              <MainVideo mainVideo={mainVideo} selectedVideo={selectedVideo} />
             </div>
 
             {/* Video List */}
-            <div
-              onClick={() => {
-                playVideo(selectedVideo);
-                console.log("List clicked");
-                console.log(playVideo);
-              }}
-            >
-              <List videos={list} />
+            <div>
+              <List videos={list} playVideo={playVideo} />
             </div>
           </div>
         </div>
       </div>
     </div>
-  );
+  );A
 }
 
 export default App;
